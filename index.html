@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE TITLE -->
+    <h1 class="title">Salary Management Portal</h1>
+
+    <div class="wrapper">
+
+        <!-- INPUT FORM -->
+        <div class="form">
+
+            <h2>Employee Details</h2>
+            <input type="text" id="name" placeholder="Employee Full Name" autocomplete="off">
+            <input type="text" id="empId" placeholder="Employee ID" autocomplete="off">
+            <input type="month" id="month">
+
+            <h2>Earnings</h2>
+            <input type="number" id="basic" placeholder="Basic Salary (INR)">
+            <input type="number" id="hra" placeholder="House Rent Allowance (INR)">
+            <input type="number" id="allowance" placeholder="Other Allowance (INR)">
+
+            <h2>Deductions</h2>
+            <input type="number" id="pf" placeholder="Provident Fund (INR)">
+            <input type="number" id="tax" placeholder="Tax (INR)">
+
+            <!-- FUNCTION NAME MATCHES JS -->
+            <button onclick="generateSalary()">Generate Salary</button>
+
+        </div>
+
+        <!-- RESULT / SUMMARY CARD -->
+        <div class="salary-card">
+
+            <h2>Salary Summary</h2>
+
+            <p><b>Employee:</b> <span id="rName"></span></p>
+            <p><b>Employee ID:</b> <span id="rEmpId"></span></p>
+            <p><b>Month:</b> <span id="rMonth"></span></p>
+
+            <hr>
+
+            <p>Basic Salary: INR <span id="rBasic"></span></p>
+            <p>House Rent Allowance: INR <span id="rHra"></span></p>
+            <p>Other Allowance: INR <span id="rAllowance"></span></p>
+            <p>Total Deduction: INR <span id="rDeduction"></span></p>
+
+            <h3>Net Salary: INR <span id="rNet"></span></h3>
+
+            <button onclick="downloadPDF()">Download PDF</button>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Supabase UMD (needed to connect to your Supabase project) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
