@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Salary Management Portal</title>
@@ -15,20 +16,47 @@
 
         <!-- INPUT FORM -->
         <div class="form">
+            <h2>Company / Portal Logo</h2>
+            <input type="file" id="logoInput" accept="image/*" ;>
+            <h2>Company Details</h2>
+
+            <input type="text" id="companyName" placeholder="Company Name">
+            <input type="text" id="companyAddress" placeholder="Company Address">
+            <input type="text" id="companyExtra" placeholder="GST / Phone / Reg No">
+            <div id="extraCompanyDetails"></div>
+            <!--extra company detail-->
+            <button type="button" onclick="addCompanyDetail()">
+                + Add Company Detail
+            </button>
 
             <h2>Employee Details</h2>
             <input type="text" id="name" placeholder="Employee Full Name" autocomplete="off">
             <input type="text" id="empId" placeholder="Employee ID" autocomplete="off">
             <input type="month" id="month">
 
+            <!--Extra Employee Details-->
+            <div id="extraEmployeeDetails"></div>
+            <button type="button" onclick="addEmployeeDetail()">
+                + Add Employee Detail
+            </button>
+
             <h2>Earnings</h2>
             <input type="number" id="basic" placeholder="Basic Salary (INR)">
             <input type="number" id="hra" placeholder="House Rent Allowance (INR)">
             <input type="number" id="allowance" placeholder="Other Allowance (INR)">
 
+            <!--ADD Extra Earning-->
+            <div id="extraEarnings"></div>
+            <button type="button" onclick="addEarning()">+ Add Earning</button>
+
+
             <h2>Deductions</h2>
             <input type="number" id="pf" placeholder="Provident Fund (INR)">
             <input type="number" id="tax" placeholder="Tax (INR)">
+
+            <!--ADD Extra Deduction-->
+            <div id="extraDeduction" --></div>
+            <button type="button" onclick="addDeduction()">+ Add Deduction</button>
 
             <!-- FUNCTION NAME MATCHES JS -->
             <button onclick="generateSalary()">Generate Salary</button>
@@ -37,6 +65,8 @@
 
         <!-- RESULT / SUMMARY CARD -->
         <div class="salary-card">
+
+            <img id="logoPreview" style="display:none; width:120px; margin-bottom:10px;">
 
             <h2>Salary Summary</h2>
 
@@ -66,4 +96,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
