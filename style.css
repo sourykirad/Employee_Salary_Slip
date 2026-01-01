@@ -5,210 +5,477 @@
 }
 
 :root {
-    --primary: #6366f1;
-    --secondary: #22c55e;
-    --danger: #ef4444;
-    --dark: #020617;
-    --glass: rgba(255, 255, 255, 0.12);
-    --border: rgba(255, 255, 255, 0.25);
-    --text: #e5e7eb;
-    --muted: #94a3b8;
-    --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    --black: #000000;
+    --black-soft: #0a0a0a;
+    --black-card: #121212;
+    --white: #ffffff;
+    --white-soft: #f5f5f5;
+    --gray-dark: #1a1a1a;
+    --gray-medium: #2a2a2a;
+    --gray-light: #3a3a3a;
+    --gray-border: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #808080;
+    --accent: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.6);
 }
 
 body {
     min-height: 100vh;
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-    background:
-        radial-gradient(circle at top left, #6366f1, transparent 40%),
-        radial-gradient(circle at bottom right, #22c55e, transparent 40%),
-        linear-gradient(180deg, #020617, #020617);
-    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--black);
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+        linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+    color: var(--text-primary);
     padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    gap: 20px;
 }
 
 .title {
     text-align: center;
-    font-size: 46px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    margin-bottom: 60px;
-    background: linear-gradient(90deg, #a5b4fc, #22c55e, #38bdf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0;
+    flex: 1;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 300;
 }
 
 .wrapper {
-    max-width: 1300px;
-    margin: auto;
+    max-width: 1400px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 40px;
+    align-items: start;
 }
 
 .form,
 .salary-card {
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.18),
-        rgba(255, 255, 255, 0.05)
-    );
-    backdrop-filter: blur(25px);
-    border-radius: 28px;
-    border: 1px solid var(--border);
-    padding: 40px;
-    box-shadow: var(--shadow);
+    background: var(--black-card);
+    border-radius: 0;
+    border: 1px solid var(--gray-border);
+    padding: 50px;
+    box-shadow: var(--shadow-lg);
     position: relative;
     overflow: hidden;
+    transition: all 0.3s ease;
 }
 
-/* Glow border */
 .form::before,
 .salary-card::before {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: 28px;
-    padding: 1px;
-    background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(255,255,255,0.6),
-        transparent
-    );
-    -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    pointer-events: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--white);
+    opacity: 0.1;
+}
+
+.form:hover,
+.salary-card:hover {
+    border-color: var(--white);
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
 }
 
 .form h2,
 .salary-card h2 {
-    font-size: 22px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    margin-top: 0;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-border);
+    position: relative;
+}
+
+.form h2::after,
+.salary-card h2::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 50px;
+    height: 1px;
+    background: var(--white);
+}
+
+.form h2:not(:first-child) {
+    margin-top: 45px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
     margin-bottom: 20px;
-    color: #e0e7ff;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="month"],
-input[type="file"] {
+input[type="tel"] {
     width: 100%;
-    padding: 15px 18px;
-    margin-bottom: 14px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: rgba(2, 6, 23, 0.6);
-    color: var(--text);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    border-radius: 0;
+    border: 1px solid var(--gray-border);
+    background: var(--black-soft);
+    color: var(--text-primary);
     font-size: 15px;
+    font-weight: 400;
     transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="month"]:hover,
+input[type="tel"]:hover {
+    border-color: var(--white);
+    background: var(--gray-dark);
 }
 
 input::placeholder {
-    color: var(--muted);
+    color: var(--text-muted);
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 input:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(99,102,241,0.35);
-    background: rgba(2, 6, 23, 0.9);
+    border-color: var(--white);
+    background: var(--gray-dark);
+    box-shadow: 0 0 0 1px var(--white);
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 0;
+    border: 2px dashed var(--gray-border);
+    background: var(--black-soft);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="file"]:hover {
+    border-color: var(--white);
+    background: var(--gray-dark);
+    border-style: solid;
+}
+
+input[type="file"]:focus {
+    outline: none;
+    border-color: var(--white);
+    box-shadow: 0 0 0 1px var(--white);
 }
 
 .dynamic-field {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 10px;
-    border-radius: 16px;
-    border: none;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    color: white;
-    background: linear-gradient(135deg, var(--primary), #818cf8);
-    box-shadow: 0 15px 40px rgba(99,102,241,0.5);
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 20px;
+    background: var(--black-soft);
+    border-radius: 0;
+    border: 1px solid var(--gray-border);
     transition: all 0.3s ease;
 }
 
-button:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 25px 60px rgba(99,102,241,0.7);
+.dynamic-field:hover {
+    background: var(--gray-dark);
+    border-color: var(--white);
 }
 
-/* Secondary buttons (+ Add…) */
+.dynamic-field input {
+    margin-bottom: 0;
+}
+
+button {
+    width: 100%;
+    padding: 18px 24px;
+    margin-top: 10px;
+    border-radius: 0;
+    border: 1px solid var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--black);
+    background: var(--white);
+    box-shadow: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--black);
+    transition: left 0.3s ease;
+    z-index: 0;
+}
+
+button:hover::before {
+    left: 0;
+}
+
+button:hover {
+    color: var(--white);
+    border-color: var(--white);
+    background: var(--black);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
 button[type="button"] {
-    background: linear-gradient(135deg, #22c55e, #4ade80);
-    box-shadow: 0 12px 30px rgba(34,197,94,0.5);
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--gray-border);
+    letter-spacing: 1.5px;
+    z-index: 1;
+}
+
+button[type="button"]::before {
+    background: var(--white);
 }
 
 button[type="button"]:hover {
-    box-shadow: 0 20px 45px rgba(34,197,94,0.7);
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
 }
 
+.logout-button {
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--white);
+    border-radius: 0;
+    color: var(--white);
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 11px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.logout-button:hover {
+    background: var(--white);
+    color: var(--black);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.logout-button:active {
+    transform: translateY(0);
+}
 
 .salary-card p {
     display: flex;
     justify-content: space-between;
-    margin: 10px 0;
-    font-size: 15px;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-border);
+    letter-spacing: 0.5px;
+}
+
+.salary-card p:last-of-type {
+    border-bottom: none;
 }
 
 .salary-card b {
-    color: var(--muted);
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .salary-card span {
-    font-weight: 700;
-    color: #e5e7eb;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 15px;
+    letter-spacing: 1px;
 }
 
 .salary-card hr {
     border: none;
     height: 1px;
-    margin: 20px 0;
-    background: linear-gradient(
-        to right,
-        transparent,
-        #818cf8,
-        transparent
-    );
+    margin: 30px 0;
+    background: var(--gray-border);
 }
 
 .salary-card h3 {
-    margin-top: 25px;
-    padding: 22px;
-    border-radius: 20px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 0;
     text-align: center;
-    font-size: 22px;
-    font-weight: 900;
-    color: #022c22;
-    background: linear-gradient(135deg, #22c55e, #4ade80);
-    box-shadow: 0 25px 60px rgba(34,197,94,0.7);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--black);
+    background: var(--white);
+    box-shadow: none;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--white);
+}
+
+.salary-card h3 span {
+    display: block;
+    font-size: 36px;
+    margin-top: 12px;
+    font-weight: 300;
+    letter-spacing: 4px;
 }
 
 #logoPreview {
     display: block;
-    margin: 0 auto 15px;
-    max-height: 80px;
+    margin: 0 auto 30px;
+    max-height: 120px;
+    max-width: 100%;
     object-fit: contain;
+    border-radius: 0;
+    padding: 20px;
+    background: var(--black-soft);
+    border: 1px solid var(--gray-border);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .wrapper {
         grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .form,
+    .salary-card {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 30px 15px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 40px;
     }
 
     .title {
-        font-size: 34px;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: 2px;
+    }
+
+    .logout-button {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .form,
+    .salary-card {
+        padding: 35px 28px;
+    }
+
+    .form h2,
+    .salary-card h2 {
+        font-size: 12px;
+        margin-bottom: 28px;
+    }
+
+    .salary-card h3 {
+        font-size: 10px;
+        padding: 25px;
+    }
+
+    .salary-card h3 span {
+        font-size: 32px;
+    }
+
+    .dynamic-field {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form,
+    .salary-card {
+        padding: 28px 22px;
+    }
+
+    .title {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="month"],
+    input[type="tel"],
+    input[type="file"] {
+        padding: 16px 18px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 16px 20px;
+        font-size: 12px;
     }
 }

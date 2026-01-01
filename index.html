@@ -10,7 +10,10 @@
 <body>
 
     <!-- PAGE TITLE -->
-    <h1 class="title">Salary Management Portal</h1>
+    <div class="header-container">
+        <h1 class="title">Salary Management Portal</h1>
+        <button onclick="logout()" class="logout-button">Logout</button>
+    </div>
 
     <div class="wrapper">
 
@@ -30,8 +33,12 @@
             </button>
 
             <h2>Employee Details</h2>
-            <input type="text" id="name" placeholder="Employee Full Name" autocomplete="off">
+            <div class="form-row">
+                <input type="text" id="firstName" placeholder="First Name" autocomplete="given-name">
+                <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name">
+            </div>
             <input type="text" id="empId" placeholder="Employee ID" autocomplete="off">
+            <input type="tel" id="mobileNumber" placeholder="Mobile Number" autocomplete="tel">
             <input type="month" id="month">
 
             <!--Extra Employee Details-->
@@ -72,6 +79,7 @@
 
             <p><b>Employee:</b> <span id="rName"></span></p>
             <p><b>Employee ID:</b> <span id="rEmpId"></span></p>
+            <p><b>Mobile:</b> <span id="rMobile"></span></p>
             <p><b>Month:</b> <span id="rMonth"></span></p>
 
             <hr>

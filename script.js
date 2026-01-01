@@ -2,6 +2,46 @@ const supabaseurl = "https://ryljoorubjzrajfcmeji.supabase.co";
 const supabaseKey = "sb_publishable_m4-UytOT0Yw_XvXWNA9vcQ_oeph007Y";
 const supabaseClient = supabase.createClient(supabaseurl, supabaseKey);
 
+// Check authentication status
+async function checkAuth() {
+    const { data: { session }, error } = await supabaseClient.auth.getSession();
+    if (!session || error) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    return true;
+}
+
+// Initialize auth check on page load
+let isAuthenticated = false;
+checkAuth().then(auth => {
+    isAuthenticated = auth;
+    if (auth) {
+        // Update user info display if needed
+        updateUserDisplay();
+    }
+});
+
+// Update user display (optional)
+async function updateUserDisplay() {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (user) {
+        // You can display user email or name here if you add a user info section
+        console.log('Logged in as:', user.email);
+    }
+}
+
+// Logout function
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+        console.error('Error signing out:', error);
+        alert('Error signing out. Please try again.');
+    } else {
+        window.location.href = 'login.html';
+    }
+}
+
 function safeNum(val) {
     return parseFloat(val) || 0;
 }
@@ -71,8 +111,11 @@ function addDeduction() {
 }
 
 async function generateSalary() {
-    const name = document.getElementById("name").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+    const name = `${firstName} ${lastName}`.trim();
     const empId = document.getElementById("empId").value.trim();
+    const mobileNumber = document.getElementById("mobileNumber").value.trim();
     const month = document.getElementById("month").value;
 
     const basic = Number(document.getElementById("basic").value) || 0;
@@ -91,9 +134,10 @@ async function generateSalary() {
     const totalDeduction = pf + tax + extraDed;
     const net = gross - totalDeduction;
 
-    rName.innerText = name;
-    rEmpId.innerText = empId;
-    rMonth.innerText = month;
+    rName.innerText = name || "N/A";
+    rEmpId.innerText = empId || "N/A";
+    document.getElementById("rMobile").innerText = mobileNumber || "N/A";
+    rMonth.innerText = month || "N/A";
     rBasic.innerText = basic;
     rHra.innerText = hra;
     rAllowance.innerText = allowance + extraEarn;
@@ -102,7 +146,10 @@ async function generateSalary() {
 
     await supabaseClient.from("salaries").insert([{
         name,
+        first_name: firstName,
+        last_name: lastName,
         emp_id: empId,
+        mobile_number: mobileNumber,
         month,
         basic,
         hra,
@@ -150,10 +197,17 @@ function downloadPDF() {
     });
 
     pdf.setFontSize(10);
-    pdf.text(`Employee ID / Name : ${rEmpId.innerText} | ${rName.innerText}`, 20, 54);
-    pdf.text(`Pay Period : ${rMonth.innerText}`, 20, 60);
-    pdf.text(`Pay Date   : ${new Date().toLocaleDateString()}`, 20, 66);
-
+    let yPos = 54;
+    pdf.text(`Employee ID / Name : ${rEmpId.innerText} | ${rName.innerText}`, 20, yPos);
+    yPos += 6;
+    const mobileText = rMobile && rMobile.innerText && rMobile.innerText !== "N/A" ? rMobile.innerText : null;
+    if (mobileText) {
+        pdf.text(`Mobile Number : ${mobileText}`, 20, yPos);
+        yPos += 6;
+    }
+    pdf.text(`Pay Period : ${rMonth.innerText}`, 20, yPos);
+    yPos += 6;
+    pdf.text(`Pay Date   : ${new Date().toLocaleDateString()}`, 20, yPos);
 
     pdf.setFillColor(220, 235, 245);
     pdf.rect(140, 40, 50, 28, "F");
@@ -163,7 +217,7 @@ function downloadPDF() {
     pdf.setFontSize(14);
     pdf.text(`Rs. ${rNet.innerText}`, 145, 58);
 
-    let y = 75;
+    let y = yPos + 10;
     pdf.setFontSize(11);
     pdf.setFont("helvetica", "bold");
 
